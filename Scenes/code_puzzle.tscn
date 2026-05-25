@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://cmdseg3jawco5"]
+
+[ext_resource type="Script" uid="uid://714srrnppnrr" path="res://Scripts/code_puzzle.gd" id="1_1703h"]
+[ext_resource type="Texture2D" uid="uid://chq16odc600o6" path="res://Personajes/Fondo (2).png" id="1_ewee8"]
+[ext_resource type="Texture2D" uid="uid://2r4uq20cg4n4" path="res://Personajes/Fragment1.jpeg" id="2_biyis"]
+[ext_resource type="Script" uid="uid://cduwk8mphmp1b" path="res://Scripts/fragment_1.gd" id="3_up2c1"]
+[ext_resource type="Texture2D" uid="uid://d2ijutrdsel43" path="res://Personajes/Fragment2.jpeg" id="4_ewee8"]
+[ext_resource type="Texture2D" uid="uid://d0wqe8hykuoo6" path="res://Personajes/Fragment3.jpeg" id="5_1703h"]
+[ext_resource type="Script" uid="uid://c467i0u1p4l66" path="res://Scripts/fragment_2.gd" id="5_biyis"]
+[ext_resource type="Script" uid="uid://c1rwc01jq0xyf" path="res://Scripts/fragment_3.gd" id="7_up2c1"]
+[ext_resource type="Texture2D" uid="uid://dwb16sy7440r6" path="res://Personajes/Botton.jpeg" id="9_1703h"]
+[ext_resource type="Texture2D" uid="uid://bhnnqw6yrhpo" path="res://Personajes/Fallaste.png" id="10_k4po5"]
+[ext_resource type="AudioStream" uid="uid://bgh1mipkguhlc" path="res://Music/Escenas/Fragmentos.mp3" id="11_s6twm"]
+[ext_resource type="AudioStream" uid="uid://8l484r5isi84" path="res://Music/Fallaste.mp3" id="12_q7vlb"]
+
+[node name="Control" type="Control" unique_id=921816877]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_1703h")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=473117424]
+texture_filter = 1
+layout_mode = 0
+offset_left = -1.9999999
+offset_top = -37.0
+offset_right = 1534.0
+offset_bottom = 987.0
+scale = Vector2(0.74591035, 0.74777067)
+texture = ExtResource("1_ewee8")
+stretch_mode = 6
+
+[node name="Slot1" type="Panel" parent="." unique_id=385690185 groups=["slots"]]
+layout_mode = 0
+offset_left = 246.0
+offset_top = 125.0
+offset_right = 292.80048
+offset_bottom = 178.8693
+scale = Vector2(4.102523, 4.102523)
+
+[node name="Slot2" type="Panel" parent="." unique_id=860150369 groups=["slots"]]
+layout_mode = 0
+offset_left = 466.0
+offset_top = 125.0
+offset_right = 512.4327
+offset_bottom = 177.829
+scale = Vector2(4.221166, 4.221166)
+
+[node name="Slot3" type="Panel" parent="." unique_id=895839127 groups=["slots"]]
+layout_mode = 0
+offset_left = 690.00006
+offset_top = 122.0
+offset_right = 737.6485
+offset_bottom = 175.75722
+scale = Vector2(4.0924735, 4.0924735)
+
+[node name="Fragment1" type="TextureRect" parent="." unique_id=163530385]
+texture_filter = 1
+layout_mode = 0
+offset_left = 460.00003
+offset_top = 395.99997
+offset_right = 863.19336
+offset_bottom = 936.15186
+scale = Vector2(0.505852, 0.42880523)
+texture = ExtResource("2_biyis")
+script = ExtResource("3_up2c1")
+
+[node name="Fragment2" type="TextureRect" parent="." unique_id=1651341568]
+texture_filter = 1
+layout_mode = 0
+offset_left = 241.0
+offset_top = 393.99997
+offset_right = 620.0
+offset_bottom = 908.9337
+scale = Vector2(0.52821016, 0.44563445)
+texture = ExtResource("4_ewee8")
+script = ExtResource("5_biyis")
+
+[node name="Fragment3" type="TextureRect" parent="." unique_id=979151409]
+texture_filter = 1
+layout_mode = 0
+offset_left = 682.0
+offset_top = 394.99997
+offset_right = 1082.0
+offset_bottom = 928.3762
+scale = Vector2(0.5104149, 0.42649984)
+texture = ExtResource("5_1703h")
+script = ExtResource("7_up2c1")
+
+[node name="CheckButton" type="TextureButton" parent="." unique_id=1615653635]
+texture_filter = 1
+layout_mode = 0
+offset_left = 943.00006
+offset_top = 309.0
+offset_right = 2479.0
+offset_bottom = 1333.0
+scale = Vector2(0.20301302, 0.16987018)
+texture_normal = ExtResource("9_1703h")
+texture_hover = ExtResource("9_1703h")
+
+[node name="LastChanceImage" type="TextureRect" parent="." unique_id=64330232]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.7443205, 0.7443205)
+texture = ExtResource("10_k4po5")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1223395284]
+stream = ExtResource("11_s6twm")
+autoplay = true
+
+[node name="FailSound" type="AudioStreamPlayer" parent="." unique_id=1046232681]
+stream = ExtResource("12_q7vlb")
+volume_db = 15.0
+
+[connection signal="pressed" from="CheckButton" to="." method="_on_check_button_pressed"]

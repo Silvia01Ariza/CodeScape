@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://1d2v8rp8da6i"]
+
+[ext_resource type="Script" uid="uid://cww2jswdms37d" path="res://Scripts/final_cutscene.gd" id="1_yiaxy"]
+[ext_resource type="Texture2D" uid="uid://mqniy7xf7e6o" path="res://Personajes/Escaleras.png" id="2_qlqs8"]
+
+[node name="final_cutscene" type="CanvasLayer" unique_id=1824879058]
+script = ExtResource("1_yiaxy")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=305622474]
+texture_filter = 1
+position = Vector2(586, 292)
+scale = Vector2(0.81634665, 0.81634665)
+texture = ExtResource("2_qlqs8")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1516882665]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

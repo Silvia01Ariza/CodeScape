@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://drktpteyyel6x"]
+
+[ext_resource type="Script" uid="uid://drtngtijbffiq" path="res://Scripts/heartPickup.gd" id="1_mvlym"]
+[ext_resource type="Texture2D" uid="uid://c7qj2r4hqru5y" path="res://Personajes/Heart.png" id="2_k155p"]
+[ext_resource type="AudioStream" uid="uid://cfjexxgxdrhb7" path="res://Music/Fer/FragmentoRecoge.mp3" id="3_k155p"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mvlym"]
+size = Vector2(14, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uslx4"]
+atlas = ExtResource("2_k155p")
+region = Rect2(0, 0, 21, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nqg6e"]
+atlas = ExtResource("2_k155p")
+region = Rect2(21, 0, 21, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tmnxn"]
+atlas = ExtResource("2_k155p")
+region = Rect2(42, 0, 21, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ih21h"]
+atlas = ExtResource("2_k155p")
+region = Rect2(63, 0, 21, 19)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uamm7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uslx4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nqg6e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tmnxn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ih21h")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[node name="HeartPickup" type="Node2D" unique_id=1714954696]
+script = ExtResource("1_mvlym")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=458308488]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=129455849]
+position = Vector2(-1, -1)
+shape = SubResource("RectangleShape2D_mvlym")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=263459093]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_uamm7")
+autoplay = "default"
+frame_progress = 0.16767415
+
+[node name="HealSound" type="AudioStreamPlayer" parent="." unique_id=740761903]
+stream = ExtResource("3_k155p")
+volume_db = 15.0
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

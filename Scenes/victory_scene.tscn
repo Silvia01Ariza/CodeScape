@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bwwc64mqatvbq"]
+
+[ext_resource type="Script" uid="uid://dm8fge6qvi18l" path="res://Scripts/victory_scene.gd" id="1_3j7m6"]
+[ext_resource type="Texture2D" uid="uid://dijg843eobyh4" path="res://Personajes/Libertad.png" id="2_ua0y2"]
+[ext_resource type="AudioStream" uid="uid://b05sp2gd5buo8" path="res://Music/Victory.mp3" id="3_ua0y2"]
+
+[node name="victoryScene" type="Control" unique_id=1707111909]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_3j7m6")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1291083766]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -58.0
+offset_right = 1454.0
+offset_bottom = 1028.0
+scale = Vector2(0.795063, 0.795063)
+texture = ExtResource("2_ua0y2")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=147461276]
+stream = ExtResource("3_ua0y2")
+autoplay = true

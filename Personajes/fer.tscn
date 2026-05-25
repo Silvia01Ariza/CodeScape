@@ -1,0 +1,149 @@
+[gd_scene format=3 uid="uid://c8rnj48h1drgc"]
+
+[ext_resource type="Script" uid="uid://db5iclvi6rnwl" path="res://Scripts/fer.gd" id="1_2jsl2"]
+[ext_resource type="Texture2D" uid="uid://cdugj5xgs1j8l" path="res://Personajes/1 F.png" id="2_67ixs"]
+[ext_resource type="AudioStream" uid="uid://c4nt545qsortf" path="res://Music/Fer/Step.mp3" id="3_67ixs"]
+[ext_resource type="AudioStream" uid="uid://bfvpfoh3hutgn" path="res://Music/Fer/JumpFer.mp3" id="4_g2xgv"]
+[ext_resource type="AudioStream" uid="uid://cq6n7qn7om6ao" path="res://Music/Fer/MuerteFer.mp3" id="5_bwwcn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2jsl2"]
+size = Vector2(31, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gipws"]
+atlas = ExtResource("2_67ixs")
+region = Rect2(0, 0, 128, 170)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g2xgv"]
+atlas = ExtResource("2_67ixs")
+region = Rect2(128, 0, 128, 170)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bwwcn"]
+atlas = ExtResource("2_67ixs")
+region = Rect2(256, 0, 128, 170)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qor77"]
+atlas = ExtResource("2_67ixs")
+region = Rect2(384, 0, 128, 170)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xr4vx"]
+atlas = ExtResource("2_67ixs")
+region = Rect2(0, 340, 128, 170)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2581r"]
+atlas = ExtResource("2_67ixs")
+region = Rect2(128, 340, 128, 170)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v0dgs"]
+atlas = ExtResource("2_67ixs")
+region = Rect2(256, 340, 128, 170)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_su1ts"]
+atlas = ExtResource("2_67ixs")
+region = Rect2(384, 340, 128, 170)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y4d3h"]
+atlas = ExtResource("2_67ixs")
+region = Rect2(0, 170, 128, 170)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_67ixs"]
+atlas = ExtResource("2_67ixs")
+region = Rect2(128, 170, 128, 170)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v5x0p"]
+atlas = ExtResource("2_67ixs")
+region = Rect2(256, 170, 128, 170)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kptjj"]
+atlas = ExtResource("2_67ixs")
+region = Rect2(384, 170, 128, 170)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ecel6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gipws")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g2xgv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bwwcn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qor77")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xr4vx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2581r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v0dgs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_su1ts")
+}],
+"loop": true,
+"name": &"Jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y4d3h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_67ixs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v5x0p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kptjj")
+}],
+"loop": true,
+"name": &"Walk",
+"speed": 8.0
+}]
+
+[node name="Fer" type="CharacterBody2D" unique_id=1271957292 groups=["Fer"]]
+texture_filter = 1
+collision_layer = 3
+collision_mask = 25
+script = ExtResource("1_2jsl2")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2133486760]
+limit_left = 0
+limit_top = 0
+limit_right = 2746
+limit_bottom = 1542
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=228731602]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_2jsl2")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=195795847]
+position = Vector2(0.3159417, 1.2366416)
+scale = Vector2(0.32318842, 0.3231884)
+sprite_frames = SubResource("SpriteFrames_ecel6")
+animation = &"Jump"
+autoplay = "Idle"
+frame_progress = 0.4806513
+
+[node name="FootstepSound" type="AudioStreamPlayer" parent="." unique_id=1737092147]
+stream = ExtResource("3_67ixs")
+volume_db = 15.0
+autoplay = true
+
+[node name="JumpSound" type="AudioStreamPlayer" parent="." unique_id=928809322]
+stream = ExtResource("4_g2xgv")
+volume_db = 15.0
+
+[node name="HurtSound" type="AudioStreamPlayer" parent="." unique_id=403135625]
+stream = ExtResource("5_bwwcn")
+volume_db = 15.0

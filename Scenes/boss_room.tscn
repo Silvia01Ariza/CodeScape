@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://csmesx6afpv3d"]
+
+[ext_resource type="Texture2D" uid="uid://cwb0lfvq8k4tb" path="res://Personajes/BossRoom.png" id="1_0x2vs"]
+[ext_resource type="PackedScene" uid="uid://c8rnj48h1drgc" path="res://Personajes/fer.tscn" id="2_0x2vs"]
+[ext_resource type="PackedScene" uid="uid://crvulalran3vw" path="res://Personajes/MegaBug.tscn" id="3_lu0rs"]
+[ext_resource type="PackedScene" uid="uid://d16bjvtgnox6d" path="res://Scenes/hud.tscn" id="4_b2mui"]
+[ext_resource type="AudioStream" uid="uid://dtmnsgrwxklb4" path="res://Music/Escenas/Boss_Music.mp3" id="6_l7on7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lu0rs"]
+size = Vector2(1658.5, 20)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0x2vs"]
+radius = 72.0
+height = 326.0
+
+[node name="BossRoom" type="Node2D" unique_id=1644546741]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=162005143]
+z_index = -10
+texture_filter = 1
+position = Vector2(1372, 765.00006)
+scale = Vector2(1.6404663, 1.6404663)
+texture = ExtResource("1_0x2vs")
+
+[node name="Floor" type="StaticBody2D" parent="Background" unique_id=1310210720]
+position = Vector2(-6, 71)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Background/Floor" unique_id=1133965819]
+position = Vector2(-1.25, 140)
+shape = SubResource("RectangleShape2D_lu0rs")
+
+[node name="Fer" parent="." unique_id=1271957292 instance=ExtResource("2_0x2vs")]
+position = Vector2(188, 925)
+scale = Vector2(1.7197585, 1.7197585)
+
+[node name="Crystal" type="Area2D" parent="." unique_id=1892240396]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Crystal" unique_id=1184678938]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Crystal" unique_id=105890163]
+position = Vector2(2092, 530)
+shape = SubResource("CapsuleShape2D_0x2vs")
+
+[node name="MegaBug" parent="." unique_id=1288691804 instance=ExtResource("3_lu0rs")]
+position = Vector2(1332, 1019)
+scale = Vector2(2.537599, 2.537599)
+
+[node name="HUD" parent="." unique_id=1661493816 instance=ExtResource("4_b2mui")]
+
+[node name="BossMusic" type="AudioStreamPlayer" parent="." unique_id=1513308102]
+stream = ExtResource("6_l7on7")
+volume_db = -12.0
+autoplay = true

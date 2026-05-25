@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://d16bjvtgnox6d"]
+
+[ext_resource type="Script" uid="uid://gqe6eqq7cda8" path="res://Scripts/hud.gd" id="1_bjfho"]
+[ext_resource type="Texture2D" uid="uid://b0nekotyxq6qh" path="res://Personajes/Heart only.png" id="1_e0onf"]
+[ext_resource type="AudioStream" uid="uid://bqpv73y2l2rw1" path="res://Music/Muerto.mp3" id="3_bjfho"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_fccik"]
+load_path = "res://.godot/imported/game_over.png-9e2a0ebc2f633f652dd3263089db230a.ctex"
+
+[node name="HUD" type="CanvasLayer" unique_id=1661493816]
+script = ExtResource("1_bjfho")
+
+[node name="HeartsContainer" type="HBoxContainer" parent="." unique_id=1577775651]
+offset_left = 182.0
+offset_top = 14.0
+offset_right = 1060.0
+offset_bottom = 514.0
+theme_override_constants/separation = -582
+
+[node name="Heart1" type="TextureRect" parent="HeartsContainer" unique_id=1403954892]
+texture_filter = 1
+custom_minimum_size = Vector2(500, 500)
+layout_mode = 2
+texture = ExtResource("1_e0onf")
+expand_mode = 1
+
+[node name="Heart2" type="TextureRect" parent="HeartsContainer" unique_id=723751832]
+texture_filter = 1
+custom_minimum_size = Vector2(500, 500)
+layout_mode = 2
+texture = ExtResource("1_e0onf")
+expand_mode = 1
+
+[node name="Heart3" type="TextureRect" parent="HeartsContainer" unique_id=86306094]
+texture_filter = 1
+custom_minimum_size = Vector2(500, 500)
+layout_mode = 2
+texture = ExtResource("1_e0onf")
+expand_mode = 1
+
+[node name="GameOver" type="TextureRect" parent="." unique_id=1297176363]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = -65.0
+offset_right = 297.0
+offset_bottom = 373.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8022428, 0.8022428)
+texture = SubResource("CompressedTexture2D_fccik")
+
+[node name="FragmentsLabel" type="Label" parent="." unique_id=60994928]
+offset_left = 853.00006
+offset_top = 12.000001
+offset_right = 979.00006
+offset_bottom = 35.0
+scale = Vector2(1.8618567, 1.8618567)
+text = "Fragmentos: 0/3"
+
+[node name="GameOverMusic" type="AudioStreamPlayer" parent="." unique_id=1882506380]
+stream = ExtResource("3_bjfho")
+autoplay = true

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dyvwmkfrsn2fs"]
+
+[ext_resource type="Script" uid="uid://etkjcal2sd5p" path="res://Scripts/portal_1.gd" id="1_5m7rr"]
+[ext_resource type="Texture2D" uid="uid://bgr15740pgb2b" path="res://Personajes/Portal.png" id="2_d8bjk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tnmen"]
+size = Vector2(42, 99.5)
+
+[node name="Portal1" type="Area2D" unique_id=270913182]
+script = ExtResource("1_5m7rr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=152004703]
+position = Vector2(0, 0.25)
+shape = SubResource("RectangleShape2D_tnmen")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2110456447]
+position = Vector2(0, 0.99999905)
+scale = Vector2(0.659091, 0.65909094)
+texture = ExtResource("2_d8bjk")

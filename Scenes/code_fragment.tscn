@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://k0gpwgr0y1dx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nu5ad"]
+size = Vector2(102, 127)
+
+[node name="CodeFragment" type="Area2D" unique_id=1086812400]
+scale = Vector2(0.2756043, 0.2756043)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1321516631]
+position = Vector2(-6, 2.5)
+scale = Vector2(1.4222612, 1.4222612)
+shape = SubResource("RectangleShape2D_nu5ad")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

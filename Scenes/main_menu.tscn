@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dw2jsht5bnbl"]
+
+[ext_resource type="Script" uid="uid://dei6cc1y1oerx" path="res://Scripts/main_menu.gd" id="1_1ehe0"]
+[ext_resource type="Texture2D" uid="uid://pa8iotxj363x" path="res://Personajes/Menu.png" id="2_ce3w2"]
+[ext_resource type="Texture2D" uid="uid://cj8jrvn0m7p8s" path="res://Personajes/Play.jpeg" id="3_n45e2"]
+[ext_resource type="AudioStream" uid="uid://qkhcnpvfby6h" path="res://Music/Escenas/MainMenu_Music.mp3" id="4_ce3w2"]
+
+[node name="MainMenu" type="Control" unique_id=658432886]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_1ehe0")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1668360321]
+texture_filter = 1
+layout_mode = 0
+offset_right = 1672.0
+offset_bottom = 941.0
+scale = Vector2(0.69231087, 0.69231087)
+texture = ExtResource("2_ce3w2")
+stretch_mode = 6
+
+[node name="PlayButton" type="TextureButton" parent="." unique_id=1706079131]
+layout_mode = 0
+offset_left = 421.0
+offset_top = 259.0
+offset_right = 746.0
+offset_bottom = 334.0
+texture_hover = ExtResource("3_n45e2")
+
+[node name="MenuMusic" type="AudioStreamPlayer" parent="." unique_id=461783118]
+stream = ExtResource("4_ce3w2")
+volume_db = -10.0
+autoplay = true
+
+[connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]

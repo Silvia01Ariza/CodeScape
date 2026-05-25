@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b0lm0arq0dccp"]
+
+[sub_resource type="GDScript" id="GDScript_tnmen"]
+script/source = "extends Area2D
+
+
+func _on_body_entered(body: Node2D) -> void:
+	if body.is_in_group(\"Fer\"):
+		get_tree().change_scene_to_file(\"res://Scenes/boss_room.tscn\")
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tnmen"]
+size = Vector2(20, 29)
+
+[node name="Portal1" type="Area2D" unique_id=270913182]
+script = SubResource("GDScript_tnmen")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=152004703]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_tnmen")

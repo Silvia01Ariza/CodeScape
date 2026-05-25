@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cyee4pnl8ajrc"]
+
+[ext_resource type="Texture2D" uid="uid://cg748bmd8kb3u" path="res://Personajes/Cristal.png" id="1_ks7ve"]
+[ext_resource type="Script" uid="uid://cl5fvg0jj6qdl" path="res://Scripts/crystal_scene.gd" id="1_yqpk4"]
+[ext_resource type="AudioStream" uid="uid://ipw1x4ashsjt" path="res://Music/Final_Music.mp3" id="3_2o824"]
+
+[node name="crystal_scene" type="CanvasLayer" unique_id=407162328]
+script = ExtResource("1_yqpk4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=942393166]
+texture_filter = 1
+position = Vector2(-13, -452)
+texture = ExtResource("1_ks7ve")
+centered = false
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2144542894]
+offset_left = 7.0
+offset_top = 2.0
+offset_right = 47.0
+offset_bottom = 42.0
+scale = Vector2(28.52026, 15.904538)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2044848235]
+stream = ExtResource("3_2o824")
